@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NGO Website Feature Highlight – InAmigos Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKENS ───────────────────────────────────────────────── */
+  :root {
+    --ink:       #0F1B2D;
+    --ink-soft:  #3D5166;
+    --sage:      #2D7A57;
+    --sage-lt:   #E8F5EE;
+    --gold:      #E8A020;
+    --gold-lt:   #FDF3E0;
+    --coral:     #D95F3B;
+    --coral-lt:  #FDEEE9;
+    --sky:       #1A7FAA;
+    --sky-lt:    #E4F3FA;
+    --plum:      #6842A6;
+    --plum-lt:   #F0EBFA;
+    --paper:     #FAFAF8;
+    --white:     #FFFFFF;
+    --border:    #E2E8E4;
+    --r:         14px;
+    --r-sm:      8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── COVER ───────────────────────────────────────────────── */
+  .cover {
+    background: linear-gradient(140deg, #0F2D1E 0%, #163D28 45%, #1A4A30 100%);
+    color: var(--white);
+    padding: 72px 56px 64px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,122,87,.35) 0%, transparent 70%);
+    top: -200px; right: -180px;
+    pointer-events: none;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,.18) 0%, transparent 70%);
+    bottom: -80px; left: 40px;
+    pointer-events: none;
+  }
+  .cover-tag {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #6FCF97;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+  .cover h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 720px;
+    position: relative; z-index: 1;
+    margin-bottom: 20px;
+  }
+  .cover h1 em {
+    font-style: normal;
+    color: #6FCF97;
+  }
+  .cover p {
+    font-size: 17px;
+    color: rgba(255,255,255,.72);
+    max-width: 540px;
+    position: relative; z-index: 1;
+    margin-bottom: 48px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    position: relative; z-index: 1;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item { }
+  .cover-meta-label {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    margin-bottom: 4px;
+  }
+  .cover-meta-value {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .feature-count-strip {
+    position: relative; z-index: 1;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+  }
+  .fc-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 40px;
+    padding: 10px 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,.85);
+    backdrop-filter: blur(6px);
+  }
+  .fc-pill .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION WRAPPER ─────────────────────────────────────── */
+  .page {
+    padding: 64px 56px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── FEATURE CARD ────────────────────────────────────────── */
+  .feature-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 72px;
+    align-items: start;
+    page-break-inside: avoid;
+  }
+  .feature-block.flip { direction: rtl; }
+  .feature-block.flip > * { direction: ltr; }
+
+  .feature-number {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .feature-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .feature-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .feature-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .feature-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .feature-points li::before {
+    content: '✓';
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .feature-note {
+    margin-top: 20px;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--border);
+    padding-left: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── MOCKUP PANELS ───────────────────────────────────────── */
+  .mockup {
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,.10), 0 2px 8px rgba(0,0,0,.06);
+  }
+  .mockup-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: #1E1E1E;
+  }
+  .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-dot.r { background: #FF5F56; }
+  .mockup-dot.y { background: #FFBD2E; }
+  .mockup-dot.g { background: #27C93F; }
+  .mockup-url {
+    flex: 1;
+    background: #2A2A2A;
+    border-radius: 4px;
+    height: 22px;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 11px;
+    color: #888;
+    font-family: monospace;
+  }
+  .mockup-body { padding: 0; }
+
+  /* ─ FEATURE 1: Donation ──────────────────────────────────── */
+  .donate-mock {
+    background: linear-gradient(160deg, #1A3D2B 0%, #0F2819 100%);
+    padding: 28px 24px;
+    color: white;
+  }
+  .donate-mock .dm-headline {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .donate-mock .dm-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 20px;
+  }
+  .donate-amounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .da-pill {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .da-pill.active {
+    background: #2D7A57;
+    border-color: #2D7A57;
+  }
+  .donate-input-row {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .donate-input-row span { font-size: 12px; color: rgba(255,255,255,.5); }
+  .donate-input-row strong { font-size: 15px; font-weight: 700; }
+  .donate-btn {
+    width: 100%;
+    background: #2D7A57;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .donate-methods {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    justify-content: center;
+  }
+  .dm-tag {
+    font-size: 10px;
+    color: rgba(255,255,255,.4);
+    background: rgba(255,255,255,.06);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+
+  /* ─ FEATURE 2: Volunteer Form ───────────────────────────── */
+  .vol-mock {
+    background: var(--white);
+    padding: 24px;
+  }
+  .vol-header {
+    background: linear-gradient(135deg, var(--gold) 0%, #C87D10 100%);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    color: white;
+  }
+  .vol-header h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .vol-header p { font-size: 11px; opacity: .85; }
+  .vol-field {
+    margin-bottom: 12px;
+  }
+  .vol-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .vol-input {
+    width: 100%;
+    background: #F5F7F5;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .vol-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .interest-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    color: var(--ink-soft);
+  }
+  .chip.sel {
+    background: var(--gold-lt);
+    border-color: var(--gold);
+    color: #7A4F00;
+    font-weight: 600;
+  }
+  .vol-submit {
+    width: 100%;
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px;
+    margin-top: 14px;
+    cursor: pointer;
+  }
+
+  /* ─ FEATURE 3: Impact Showcase ──────────────────────────── */
+  .impact-mock {
+    background: #0A1628;
+    padding: 24px;
+    color: white;
+  }
+  .impact-eyebrow {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #6FCF97;
+    margin-bottom: 10px;
+  }
+  .impact-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .impact-stat {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .impact-stat .num {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .impact-stat .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+  }
+  .impact-bar-row {
+    margin-bottom: 8px;
+  }
+  .impact-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 5px;
+    background: rgba(255,255,255,.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 10px;
+  }
+
+  /* ─ FEATURE 4: Testimonials ─────────────────────────────── */
+  .testi-mock {
+    background: var(--paper);
+    padding: 24px;
+  }
+  .testi-eyebrow {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .testi-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 14px rgba(0,0,0,.07);
+    margin-bottom: 10px;
+    border-left: 4px solid var(--coral);
+    position: relative;
+  }
+  .testi-quote {
+    font-size: 28px;
+    color: var(--coral);
+    line-height: .8;
+    margin-bottom: 6px;
+    font-family: serif;
+  }
+  .testi-text {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .testi-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .testi-role { font-size: 11px; color: var(--ink-soft); }
+  .testi-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+  .tdot.a { background: var(--coral); }
+
+  /* ─ FEATURE 5: Campaigns / Events ──────────────────────── */
+  .event-mock {
+    background: var(--white);
+    padding: 24px;
+  }
+  .event-eyebrow {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .event-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .event-banner {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .event-date-box {
+    background: rgba(255,255,255,.2);
+    border-radius: 7px;
+    padding: 4px 10px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .event-date-box .month { font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.8); }
+  .event-date-box .day { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 800; color: white; line-height: 1.1; }
+  .event-banner-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+  }
+  .event-body {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .event-meta { font-size: 11px; color: var(--ink-soft); }
+  .event-meta span { display: block; }
+  .event-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-family: 'Sora', sans-serif;
+  }
+  .event-progress {
+    padding: 0 16px 12px;
+  }
+  .ep-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .ep-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ep-fill { height: 100%; border-radius: 10px; }
+
+  /* ─ FEATURE 6: Contact & Support ───────────────────────── */
+  .contact-mock {
+    background: linear-gradient(135deg, #1B0F2E 0%, #2A1550 100%);
+    padding: 24px;
+    color: white;
+  }
+  .contact-eyebrow {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #B39DDB;
+    margin-bottom: 10px;
+  }
+  .contact-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .contact-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .contact-card-label { font-size: 11px; color: rgba(255,255,255,.5); margin-bottom: 2px; }
+  .contact-card-val { font-size: 12px; font-weight: 600; }
+  .contact-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cf-input {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 7px;
+    padding: 9px 12px;
+    color: white;
+    font-size: 12px;
+  }
+  .cf-textarea {
+    width: 100%;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 7px;
+    padding: 9px 12px;
+    color: white;
+    font-size: 12px;
+    margin-bottom: 10px;
+    height: 52px;
+  }
+  .cf-send {
+    width: 100%;
+    background: linear-gradient(90deg, #6842A6, #9B59D0);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  /* ── DIVIDER ─────────────────────────────────────────────── */
+  .section-divider {
+    border: none;
+    border-top: 1.5px solid var(--border);
+    margin: 0 56px 64px;
+  }
+
+  /* ── SUMMARY TABLE ───────────────────────────────────────── */
+  .summary-wrap {
+    background: var(--white);
+    border-radius: var(--r);
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin-bottom: 56px;
+  }
+  .summary-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .summary-wrap thead tr {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .summary-wrap thead th {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    text-align: left;
+  }
+  .summary-wrap tbody tr:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+  .summary-wrap tbody td {
+    padding: 14px 20px;
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+  .summary-wrap tbody td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .priority-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Sora', sans-serif;
+  }
+  .pb-high { background: #FDEEE9; color: #C43C1A; }
+  .pb-med  { background: #FDF3E0; color: #8A5A00; }
+
+  /* ── HEADING ─────────────────────────────────────────────── */
+  .section-tag {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .section-headline {
+    font-family: 'Sora', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin-bottom: 48px;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 13px;
+  }
+  .footer strong { color: rgba(255,255,255,.85); }
+
+  @media print {
+    .cover { min-height: unset; page-break-after: always; }
+    .feature-block { page-break-inside: avoid; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-tag">Task 5 · NGO Website Feature Highlight</div>
+  <h1>Building a Website <em>Worth Visiting</em> — Feature Blueprint for InAmigos Foundation</h1>
+  <p>A visual guide to the six essential sections every impactful NGO website needs — with annotated mockups and implementation notes.</p>
+
+  <div class="feature-count-strip">
+    <div class="fc-pill"><span class="dot" style="background:#6FCF97;"></span>Donation Section</div>
+    <div class="fc-pill"><span class="dot" style="background:#E8A020;"></span>Volunteer Form</div>
+    <div class="fc-pill"><span class="dot" style="background:#56CCF2;"></span>Impact Showcase</div>
+    <div class="fc-pill"><span class="dot" style="background:#D95F3B;"></span>Testimonials</div>
+    <div class="fc-pill"><span class="dot" style="background:#1A7FAA;"></span>Campaigns & Events</div>
+    <div class="fc-pill"><span class="dot" style="background:#9B59D0;"></span>Contact & Support</div>
+  </div>
+
+  <div class="cover-meta" style="margin-top:56px;">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Prepared By</div>
+      <div class="cover-meta-value">Indushree S</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Organisation</div>
+      <div class="cover-meta-value">InAmigos Foundation</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Task</div>
+      <div class="cover-meta-value">NGO Website Feature Highlight</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Date</div>
+      <div class="cover-meta-value">June 13, 2026</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     INTRO + SUMMARY TABLE
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-tag" style="color:var(--sage);">Overview</div>
+  <div class="section-headline">6 Features That Make NGO Websites Work</div>
+  <div class="section-sub">Each feature below addresses a core visitor intent — donating, volunteering, understanding impact, finding trust signals, discovering events, or getting help.</div>
+
+  <div class="summary-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Feature</th>
+          <th>Visitor Goal</th>
+          <th>Why It Matters</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>Donation Section</td>
+          <td>Give money quickly & safely</td>
+          <td>Primary revenue driver; reduces friction = more donations</td>
+          <td><span class="priority-badge pb-high">High</span></td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td>Volunteer Form</td>
+          <td>Sign up to contribute time/skills</td>
+          <td>Converts passive visitors into active supporters</td>
+          <td><span class="priority-badge pb-high">High</span></td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td>Impact Showcase</td>
+          <td>Understand where their support goes</td>
+          <td>Builds trust; answers "does this org actually work?"</td>
+          <td><span class="priority-badge pb-high">High</span></td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td>Testimonials</td>
+          <td>Hear from real people</td>
+          <td>Social proof that converts skeptical visitors into donors</td>
+          <td><span class="priority-badge pb-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td>Campaigns & Events</td>
+          <td>Discover how to get involved</td>
+          <td>Drives community engagement & repeat visits</td>
+          <td><span class="priority-badge pb-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td>Contact & Support</td>
+          <td>Reach the team or ask questions</td>
+          <td>Prevents abandonment when visitors have doubts</td>
+          <td><span class="priority-badge pb-med">Medium</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURE 1 — DONATION
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="feature-block">
+    <!-- LEFT: Info -->
+    <div>
+      <div class="feature-number" style="color:var(--sage);">Feature 01 / 06</div>
+      <div class="feature-title">Donation<br/>Section</div>
+      <div class="feature-desc">A frictionless, trust-inspiring giving experience — the most critical conversion point on any NGO site. The goal is to get a visitor from "I want to help" to "payment confirmed" in under 60 seconds.</div>
+      <ul class="feature-points">
+        <li style="color:var(--sage)"><strong>Preset amounts</strong> (₹100 / ₹500 / ₹1000 / Custom) remove decision fatigue</li>
+        <li style="color:var(--sage)"><strong>One-time vs. Monthly toggle</strong> encourages recurring giving</li>
+        <li style="color:var(--sage)"><strong>UPI / Card / Net Banking</strong> support captures India's diverse payer base</li>
+        <li style="color:var(--sage)"><strong>80G tax benefit notice</strong> displayed prominently to increase conversions</li>
+        <li style="color:var(--sage)"><strong>Instant email receipt</strong> builds immediate trust post-donation</li>
+      </ul>
+      <div class="feature-note">
+        <strong>Implementation note:</strong> Embed Razorpay or PayU directly on-page rather than redirecting to a third-party site — drop-off rates spike by ~45% on external redirects. Show a live donation counter ("₹2,34,000 raised this month") to trigger social proof.
+      </div>
+    </div>
+    <!-- RIGHT: Mockup -->
+    <div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+          <div class="mockup-url">inamigos.org/donate</div>
+        </div>
+        <div class="mockup-body">
+          <div class="donate-mock">
+            <div class="dm-headline">💚 Make a Difference Today</div>
+            <div class="dm-sub">Your donation helps children access quality education</div>
+
+            <div style="display:flex;gap:8px;margin-bottom:16px;">
+              <button style="flex:1;padding:8px;border-radius:8px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:white;font-size:12px;font-family:'Sora',sans-serif;font-weight:600;cursor:pointer;">One-Time</button>
+              <button style="flex:1;padding:8px;border-radius:8px;border:none;background:#2D7A57;color:white;font-size:12px;font-family:'Sora',sans-serif;font-weight:600;cursor:pointer;">Monthly ♻</button>
+            </div>
+
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">Choose amount</div>
+            <div class="donate-amounts">
+              <div class="da-pill">₹100</div>
+              <div class="da-pill">₹500</div>
+              <div class="da-pill active">₹1000</div>
+              <div class="da-pill">Custom</div>
+            </div>
+
+            <div class="donate-input-row">
+              <span>Amount</span>
+              <strong>₹1,000</strong>
+            </div>
+
+            <div style="background:rgba(45,122,87,.2);border-radius:8px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+              <span style="font-size:16px;">🎯</span>
+              <div>
+                <div style="font-size:11px;color:rgba(255,255,255,.6);">Your ₹1,000 can</div>
+                <div style="font-size:12px;font-weight:600;">Feed 5 children for a month</div>
+              </div>
+            </div>
+
+            <button class="donate-btn">🔒 Donate ₹1,000 Securely</button>
+
+            <div class="donate-methods">
+              <div class="dm-tag">UPI</div>
+              <div class="dm-tag">Visa</div>
+              <div class="dm-tag">Mastercard</div>
+              <div class="dm-tag">Net Banking</div>
+            </div>
+            <div style="text-align:center;margin-top:10px;font-size:11px;color:rgba(255,255,255,.35);">🛡 SSL secured · 80G tax benefit · Instant receipt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURE 2 — VOLUNTEER FORM
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="feature-block flip">
+    <!-- LEFT: Mockup -->
+    <div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+          <div class="mockup-url">inamigos.org/volunteer</div>
+        </div>
+        <div class="mockup-body">
+          <div class="vol-mock">
+            <div class="vol-header">
+              <h3>🤝 Join Our Volunteer Network</h3>
+              <p>200+ volunteers across 8 cities — be next</p>
+            </div>
+
+            <div class="vol-row">
+              <div class="vol-field">
+                <div class="vol-label">First Name</div>
+                <div class="vol-input" style="color:#aaa;">Priya</div>
+              </div>
+              <div class="vol-field">
+                <div class="vol-label">Last Name</div>
+                <div class="vol-input" style="color:#aaa;">Sharma</div>
+              </div>
+            </div>
+
+            <div class="vol-row">
+              <div class="vol-field">
+                <div class="vol-label">Email</div>
+                <div class="vol-input" style="color:#aaa;">priya@email.com</div>
+              </div>
+              <div class="vol-field">
+                <div class="vol-label">City</div>
+                <div class="vol-input" style="color:#aaa;">Bangalore</div>
+              </div>
+            </div>
+
+            <div class="vol-field">
+              <div class="vol-label">Skills / Interests</div>
+              <div class="interest-chips">
+                <div class="chip sel">Teaching 📚</div>
+                <div class="chip">Tech 💻</div>
+                <div class="chip sel">Outreach 📢</div>
+                <div class="chip">Medical 🏥</div>
+                <div class="chip">Design 🎨</div>
+                <div class="chip">Fundraising</div>
+              </div>
+            </div>
+
+            <div class="vol-field" style="margin-top:12px;">
+              <div class="vol-label">Availability</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                <div class="chip sel">Weekends</div>
+                <div class="chip">Weekdays</div>
+                <div class="chip">Remote only</div>
+              </div>
+            </div>
+
+            <button class="vol-submit">✅ Submit Volunteer Application</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- RIGHT: Info -->
+    <div>
+      <div class="feature-number" style="color:var(--gold);">Feature 02 / 06</div>
+      <div class="feature-title">Volunteer<br/>Registration Form</div>
+      <div class="feature-desc">Turns "I want to help but don't know how" into a concrete commitment. A well-designed volunteer form captures the right information, sets expectations, and makes joining feel rewarding — not like paperwork.</div>
+      <ul class="feature-points">
+        <li style="color:#B8860B"><strong>Skill/interest tagging</strong> helps coordinators match volunteers to the right programs</li>
+        <li style="color:#B8860B"><strong>Availability selector</strong> reduces scheduling friction for both parties</li>
+        <li style="color:#B8860B"><strong>City-based filtering</strong> enables local volunteer deployments</li>
+        <li style="color:#B8860B"><strong>Confirmation email + welcome kit</strong> sent immediately after submission</li>
+        <li style="color:#B8860B"><strong>Volunteer counter</strong> shown on the form ("Join 200+ volunteers") triggers FOMO</li>
+      </ul>
+      <div class="feature-note">
+        <strong>Implementation note:</strong> Keep the form under 6 fields. Every additional field drops submission rate by ~10%. Use multi-select chips (not long dropdowns) for skills — they feel faster and more engaging. Integrate with a WhatsApp group or Slack channel invite on submission.
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURE 3 — IMPACT SHOWCASE
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="feature-block">
+    <div>
+      <div class="feature-number" style="color:var(--sky);">Feature 03 / 06</div>
+      <div class="feature-title">Impact<br/>Showcase</div>
+      <div class="feature-desc">Answers the most important question any potential donor or volunteer has: "Does this organisation actually make a difference?" Data visualised clearly is more persuasive than any amount of descriptive text.</div>
+      <ul class="feature-points">
+        <li style="color:var(--sky)"><strong>Key metrics at a glance</strong> — lives touched, funds deployed, programs run</li>
+        <li style="color:var(--sky)"><strong>Animated count-up numbers</strong> on scroll create a memorable "wow" moment</li>
+        <li style="color:var(--sky)"><strong>Program-level breakdowns</strong> with progress bars show transparency</li>
+        <li style="color:var(--sky)"><strong>Year-over-year comparison</strong> shows growth and accountability</li>
+        <li style="color:var(--sky)"><strong>Photo/video stories</strong> alongside numbers humanise the data</li>
+      </ul>
+      <div class="feature-note">
+        <strong>Implementation note:</strong> Use a "counter animation" library (e.g., CountUp.js) so numbers count up from 0 when the section scrolls into view — it draws the eye and creates emotional engagement. Refresh numbers quarterly and date-stamp them ("As of March 2026") for credibility.
+      </div>
+    </div>
+    <div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+          <div class="mockup-url">inamigos.org/#impact</div>
+        </div>
+        <div class="mockup-body">
+          <div class="impact-mock">
+            <div class="impact-eyebrow">Real Numbers · Real Change</div>
+            <div class="impact-title">Our Impact This Year —<br/>Measured, Not Claimed</div>
+
+            <div class="impact-grid">
+              <div class="impact-stat">
+                <div class="num" style="color:#6FCF97;">12,400+</div>
+                <div class="lbl">Children reached through education programs</div>
+              </div>
+              <div class="impact-stat">
+                <div class="num" style="color:#56CCF2;">₹84L</div>
+                <div class="lbl">Funds deployed across 6 states</div>
+              </div>
+              <div class="impact-stat">
+                <div class="num" style="color:#E8A020;">246</div>
+                <div class="lbl">Active volunteers on ground</div>
+              </div>
+              <div class="impact-stat">
+                <div class="num" style="color:#BB86FC;">38</div>
+                <div class="lbl">Communities served since 2019</div>
+              </div>
+            </div>
+
+            <div style="font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;">Fund allocation breakdown</div>
+
+            <div class="impact-bar-row">
+              <div class="impact-bar-label"><span>Education Programs</span><span>62%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:62%;background:#6FCF97;"></div></div>
+            </div>
+            <div class="impact-bar-row">
+              <div class="impact-bar-label"><span>Healthcare Outreach</span><span>21%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:21%;background:#56CCF2;"></div></div>
+            </div>
+            <div class="impact-bar-row">
+              <div class="impact-bar-label"><span>Admin & Operations</span><span>17%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:17%;background:#BB86FC;"></div></div>
+            </div>
+
+            <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:14px;text-align:right;">Data as of March 2026 · Annual Impact Report available on request</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURE 4 — TESTIMONIALS
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="feature-block flip">
+    <div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+          <div class="mockup-url">inamigos.org/#stories</div>
+        </div>
+        <div class="mockup-body">
+          <div class="testi-mock">
+            <div class="testi-eyebrow">❝ Real Voices · Real Stories</div>
+
+            <div class="testi-card">
+              <div class="testi-quote">"</div>
+              <div class="testi-text">Volunteering with InAmigos changed how I see impact. Within a week of signing up, I was teaching 30 kids in a slum school. The coordination was seamless and the work felt real.</div>
+              <div class="testi-author">
+                <div class="testi-avatar" style="background:linear-gradient(135deg,#D95F3B,#E8803B);">RS</div>
+                <div>
+                  <div class="testi-name">Riya Sharma</div>
+                  <div class="testi-role">Volunteer, Bangalore · 2 years</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="testi-card" style="border-left-color:var(--gold);">
+              <div class="testi-quote" style="color:var(--gold);">"</div>
+              <div class="testi-text">I donated ₹500 expecting nothing. Three months later I received a letter from the child whose school fees it funded. That letter is on my desk.</div>
+              <div class="testi-author">
+                <div class="testi-avatar" style="background:linear-gradient(135deg,#E8A020,#C87D10);">AM</div>
+                <div>
+                  <div class="testi-name">Arjun Mehta</div>
+                  <div class="testi-role">Recurring Donor · Mumbai</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="testi-dots">
+              <div class="tdot a"></div><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="feature-number" style="color:var(--coral);">Feature 04 / 06</div>
+      <div class="feature-title">Testimonials &amp;<br/>Stories Section</div>
+      <div class="feature-desc">Numbers prove scale; stories prove meaning. A donor who reads one real testimonial is far more likely to give than one who reads ten bullet points about programs. Trust is built through human voices.</div>
+      <ul class="feature-points">
+        <li style="color:var(--coral)"><strong>Volunteer testimonials</strong> encourage more sign-ups through peer experience</li>
+        <li style="color:var(--coral)"><strong>Donor stories</strong> with named individuals (with consent) convert skeptics</li>
+        <li style="color:var(--coral)"><strong>Beneficiary spotlights</strong> with photos connect emotionally with visitors</li>
+        <li style="color:var(--coral)"><strong>Auto-sliding carousel</strong> keeps the section lively without page length overhead</li>
+        <li style="color:var(--coral)"><strong>Video testimonials</strong> (even 30-second clips) dramatically boost credibility</li>
+      </ul>
+      <div class="feature-note">
+        <strong>Implementation note:</strong> Always get written consent before featuring a person's story or photo. Add a "Share your story" CTA at the bottom of this section — it self-populates new content over time. Rotate testimonials quarterly to keep the section feeling current.
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURE 5 — CAMPAIGNS / EVENTS
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="feature-block">
+    <div>
+      <div class="feature-number" style="color:var(--sky);">Feature 05 / 06</div>
+      <div class="feature-title">Campaigns &amp;<br/>Events Calendar</div>
+      <div class="feature-desc">Visitors who find an upcoming event are 3× more likely to engage versus those who see only static content. A live campaigns section turns the website into a community hub, not just a brochure.</div>
+      <ul class="feature-points">
+        <li style="color:var(--sky)"><strong>Fundraising campaigns</strong> with progress bars create urgency ("₹60k of ₹1L raised")</li>
+        <li style="color:var(--sky)"><strong>Event listings</strong> with date, location, and RSVP links</li>
+        <li style="color:var(--sky)"><strong>"Add to Calendar" button</strong> (Google / Apple) maximises event attendance</li>
+        <li style="color:var(--sky)"><strong>Campaign countdown timers</strong> drive last-minute donations</li>
+        <li style="color:var(--sky)"><strong>Past event gallery</strong> shows momentum and community energy</li>
+      </ul>
+      <div class="feature-note">
+        <strong>Implementation note:</strong> Use a simple CMS (even Notion → website tools or Webflow CMS) so non-technical staff can publish events without developer help. Link each campaign to its own shareable page to make WhatsApp sharing easy.
+      </div>
+    </div>
+    <div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+          <div class="mockup-url">inamigos.org/events</div>
+        </div>
+        <div class="mockup-body">
+          <div class="event-mock">
+            <div class="event-eyebrow">🗓 Upcoming Campaigns & Events</div>
+
+            <!-- Event 1 -->
+            <div class="event-card">
+              <div class="event-banner" style="background:linear-gradient(90deg,#1A5276,#1A7FAA);">
+                <div class="event-date-box">
+                  <div class="month">Jun</div>
+                  <div class="day">22</div>
+                </div>
+                <div class="event-banner-title">📚 Back-to-School Book Drive 2026</div>
+              </div>
+              <div class="event-body">
+                <div class="event-meta">
+                  <span>📍 Koramangala Community Hall, Bengaluru</span>
+                  <span>⏰ 10:00 AM – 4:00 PM</span>
+                </div>
+                <button class="event-btn" style="background:var(--sky);">RSVP →</button>
+              </div>
+              <div class="event-progress">
+                <div class="ep-row"><span>Registrations</span><span>74 / 100</span></div>
+                <div class="ep-track"><div class="ep-fill" style="width:74%;background:var(--sky);"></div></div>
+              </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="event-card">
+              <div class="event-banner" style="background:linear-gradient(90deg,#1B4332,#2D7A57);">
+                <div class="event-date-box">
+                  <div class="month">Jul</div>
+                  <div class="day">05</div>
+                </div>
+                <div class="event-banner-title">💚 Monsoon Fundraiser — ₹1L Goal</div>
+              </div>
+              <div class="event-body">
+                <div class="event-meta">
+                  <span>🌐 Online Campaign</span>
+                  <span>⏰ Ends July 5 · 11:59 PM</span>
+                </div>
+                <button class="event-btn" style="background:var(--sage);">Donate →</button>
+              </div>
+              <div class="event-progress">
+                <div class="ep-row"><span>₹61,200 raised</span><span>61%</span></div>
+                <div class="ep-track"><div class="ep-fill" style="width:61%;background:#2D7A57;"></div></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURE 6 — CONTACT & SUPPORT
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="feature-block flip">
+    <div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+          <div class="mockup-url">inamigos.org/contact</div>
+        </div>
+        <div class="mockup-body">
+          <div class="contact-mock">
+            <div class="contact-eyebrow">🟣 We're Here to Help</div>
+            <div class="contact-title">Get in Touch with InAmigos</div>
+
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="contact-icon" style="background:rgba(155,89,208,.3);">📧</div>
+                <div>
+                  <div class="contact-card-label">Email Us</div>
+                  <div class="contact-card-val">hello@inamigos.org</div>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon" style="background:rgba(45,198,116,.2);">💬</div>
+                <div>
+                  <div class="contact-card-label">WhatsApp</div>
+                  <div class="contact-card-val">+91 98xxx xxxxx</div>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon" style="background:rgba(86,204,242,.2);">📱</div>
+                <div>
+                  <div class="contact-card-label">Social</div>
+                  <div class="contact-card-val">@InAmigosFound</div>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon" style="background:rgba(232,160,32,.2);">📍</div>
+                <div>
+                  <div class="contact-card-label">Office</div>
+                  <div class="contact-card-val">Bengaluru, KA</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-row">
+              <div class="cf-input" style="color:#aaa;">Your name</div>
+              <div class="cf-input" style="color:#aaa;">Email address</div>
+            </div>
+            <div class="cf-textarea" style="color:#aaa;">How can we help you? (donation query, volunteering, partnership...)</div>
+            <button class="cf-send">📨 Send Message</button>
+
+            <div style="margin-top:14px;display:flex;gap:8px;align-items:center;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#27AE60;flex-shrink:0;"></div>
+              <div style="font-size:11px;color:rgba(255,255,255,.45);">Team typically responds within 24 hours · Mon–Sat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="feature-number" style="color:var(--plum);">Feature 06 / 06</div>
+      <div class="feature-title">Contact &amp;<br/>Support Section</div>
+      <div class="feature-desc">The section that saves potential donors and partners who have a question before they convert. Without an obvious, welcoming contact section, visitors quietly leave rather than reach out — and they never come back.</div>
+      <ul class="feature-points">
+        <li style="color:var(--plum)"><strong>Multi-channel contact</strong> (email, WhatsApp, social) removes all excuses not to reach out</li>
+        <li style="color:var(--plum)"><strong>Context-aware contact form</strong> with reason dropdown routes messages correctly</li>
+        <li style="color:var(--plum)"><strong>Response time indicator</strong> ("responds in 24 hours") manages expectations and builds trust</li>
+        <li style="color:var(--plum)"><strong>WhatsApp chat widget</strong> especially effective for India-based NGOs</li>
+        <li style="color:var(--plum)"><strong>Partnership / CSR inquiry section</strong> targets corporate donors separately</li>
+      </ul>
+      <div class="feature-note">
+        <strong>Implementation note:</strong> Install a WhatsApp Business chat widget (free) — it will likely be your highest-response channel for Indian users. Add a FAQ accordion just above the form to reduce repetitive queries. Monitor contact form submissions weekly.
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ═══════════════════════════════════════════════════════════
+     CLOSING / RECOMMENDATION
+══════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-tag" style="color:var(--sage);">Recommendations</div>
+  <div class="section-headline">Implementation Roadmap</div>
+  <div class="section-sub">A suggested order for rolling out these features based on impact vs. effort.</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px;">
+    <div style="background:var(--sage-lt);border-radius:var(--r);padding:24px;border:1.5px solid #B2D8C2;">
+      <div style="font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:14px;">Phase 1 — Month 1</div>
+      <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px;">Build the Foundation</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-soft);">
+        <li>✅ Contact & Support section</li>
+        <li>✅ Donation section (Razorpay)</li>
+        <li>✅ Impact Showcase (static data)</li>
+      </ul>
+    </div>
+    <div style="background:var(--gold-lt);border-radius:var(--r);padding:24px;border:1.5px solid #F5D89A;">
+      <div style="font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9A6800;margin-bottom:14px;">Phase 2 — Month 2</div>
+      <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px;">Build Community</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-soft);">
+        <li>✅ Volunteer registration form</li>
+        <li>✅ Testimonials section</li>
+        <li>✅ WhatsApp chat widget</li>
+      </ul>
+    </div>
+    <div style="background:var(--sky-lt);border-radius:var(--r);padding:24px;border:1.5px solid #9ED4E8;">
+      <div style="font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:14px;">Phase 3 — Month 3</div>
+      <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px;">Drive Engagement</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-soft);">
+        <li>✅ Events & Campaigns calendar</li>
+        <li>✅ Animated impact counters</li>
+        <li>✅ Video testimonials</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0F2D1E,#1A4A30);border-radius:var(--r);padding:36px 40px;color:white;display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:260px;">
+      <div style="font-family:'Sora',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#6FCF97;margin-bottom:10px;">Key Takeaway</div>
+      <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;line-height:1.3;margin-bottom:12px;">A great NGO website doesn't just inform — it converts visitors into supporters.</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;">Every feature in this blueprint is designed with a single goal: removing friction between a visitor's intention to help and their action. Donate. Volunteer. Connect. All within 60 seconds of landing on the page.</div>
+    </div>
+    <div style="flex-shrink:0;text-align:center;">
+      <div style="font-family:'Sora',sans-serif;font-size:52px;font-weight:800;color:#6FCF97;line-height:1;">6</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.5);">core features</div>
+      <div style="margin-top:14px;font-family:'Sora',sans-serif;font-size:52px;font-weight:800;color:#E8A020;line-height:1;">3</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.5);">month rollout</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════════ -->
+<div class="footer">
+  Prepared by <strong>Indushree S</strong> · Web Development Intern, <strong>InAmigos Foundation</strong> · Task 5 – NGO Website Feature Highlight · June 2026
+  <br/>
+  <span style="font-size:12px;opacity:.6;">Design for reference & implementation planning. Not a production build.</span>
+</div>
+
+</body>
+</html>
